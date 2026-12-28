@@ -30,7 +30,12 @@ export default function App() {
   function medPrylar(rita: (prylar: Pryl[]) => ReactNode) {
     if (hamtning.status === "laddar") return <Laddar />;
     if (hamtning.status === "fel") {
-      return <Felmeddelande meddelande={hamtning.meddelande} onForsokIgen={forsokIgen} />;
+      return (
+        <Felmeddelande
+          meddelande={hamtning.meddelande}
+          onForsokIgen={forsokIgen}
+        />
+      );
     }
     return rita(hamtning.prylar);
   }
@@ -46,7 +51,11 @@ export default function App() {
         {synliga.length === 0 ? (
           <p>Inga prylar matchar dina filter.</p>
         ) : (
-          <Prylar prylar={synliga} favoriter={favoriter} onToggleFavorit={(id) => setFavoriter(toggleFavorit(favoriter, id))} />
+          <Prylar
+            prylar={synliga}
+            favoriter={favoriter}
+            onToggleFavorit={(id) => setFavoriter(toggleFavorit(favoriter, id))}
+          />
         )}
       </>
     );
@@ -70,6 +79,14 @@ export default function App() {
               path="/prylar/:id"  → medPrylar((prylar) => <PrylSida prylar={prylar} />)
               path="/om-oss"      → <OmOss />
               path="*"            → <HittasInte />   (matchar allt annat) */}
+          <Route
+            path="/prylar/:id"
+            element={medPrylar((prylar) => (
+              <PrylSida prylar={prylar} />
+            ))}
+          />
+          <Route path="/om-oss" element={<OmOss />} />
+          <Route path="*" element={<HittasInte />} />
         </Routes>
       </Layout>
     </LanProvider>
