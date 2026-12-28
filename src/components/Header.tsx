@@ -1,4 +1,4 @@
-import { NavLink } from "react-router/internal/react-server-client";
+import { NavLink } from "react-router";
 
 // Dag 8 · (importera NavLink överst) NavLink är en länk som byter sida UTAN att ladda om hela sidan. Den vet också om den är aktiv.
 type HeaderProps = {
